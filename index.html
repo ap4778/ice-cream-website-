@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creamy Ice Cream</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- React via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for in-browser JSX parsing -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+      
+      const App = () => {
+        const [activeTab, setActiveTab] = useState('HOME');
+        
+        // Initialize lucide icons after render
+        useEffect(() => {
+          if (window.lucide) {
+            window.lucide.createIcons();
+          }
+        }, []);
+
+        return (
+          <div>
+            <div className="wave-bg"></div>
+            
+            <div className="container">
+              {/* Navigation */}
+              <nav className="navbar">
+                <div className="logo">Creamy</div>
+                <div className="nav-links">
+                  {['HOME', 'MENU', 'ABOUT', 'CONTACT'].map(tab => (
+                    <a 
+                      key={tab} 
+                      href="#" 
+                      className={activeTab === tab ? "active" : ""}
+                      onClick={(e) => { 
+                        e.preventDefault(); 
+                        setActiveTab(tab);
+                        if (tab === 'HOME') {
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (tab === 'MENU') {
+                          document.querySelector('.menu-section')?.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                          document.querySelector('.footer')?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                    >
+                      {tab}
+                    </a>
+                  ))}
+                </div>
+                <div className="nav-icons">
+                  <button className="icon-btn"><i data-lucide="user"></i></button>
+                  <button className="icon-btn" style={{ position: 'relative' }} onClick={() => alert("Your cart contains 2 items!")}>
+                    <i data-lucide="shopping-bag"></i>
+                    <span style={{ 
+                      position: 'absolute', top: -5, right: -5, 
+                      backgroundColor: 'red', color: 'white', 
+                      borderRadius: '50%', width: 18, height: 18, 
+                      fontSize: 10, fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid white'
+                    }}>2</span>
+                  </button>
+                </div>
+              </nav>
+
+              {/* Hero Section */}
+              <main className="hero">
+                <div className="hero-content">
+                  <h1 className="hero-title animate-fade-up">Taste Joy in<br/>Every Bite</h1>
+                  <p className="hero-desc animate-fade-up delay-100">
+                    They aren't just about incredible sound, they're designed for your well-being. With immersive audio and noise cancellation.
+                  </p>
+                  <div className="hero-buttons animate-fade-up delay-200">
+                    <button className="btn btn-primary" onClick={() => alert("Redirecting to checkout...")}>ORDER NOW</button>
+                    <button className="btn btn-outline" onClick={() => document.querySelector('.flavors-section').scrollIntoView({ behavior: 'smooth' })}>SEE MENU ITEMS</button>
+                  </div>
+                  
+                  <div className="social-proof animate-fade-up delay-300">
+                    <div className="avatars">
+                      <div className="avatar"><img src="https://i.pravatar.cc/100?img=5" alt="User 1" /></div>
+                      <div className="avatar"><img src="https://i.pravatar.cc/100?img=2" alt="User 2" /></div>
+                      <div className="avatar"><img src="https://i.pravatar.cc/100?img=3" alt="User 3" /></div>
+                    </div>
+                    <div className="reviews-text">
+                      <strong>10K+ Reviews</strong>
+                      Customers are satisfied
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hero-image-container">
+
+                  
+                  <div className="main-product float-anim glass-frame">
+                    <img src="imges/images.jpg" alt="Mint Ice Cream" />
+                  </div>
+                  
+                  <div className="secondary-products">
+                    <div className="secondary-product float-anim delay-200 glass-frame">
+                      <img src="imges/images (1).jpg" alt="Strawberry Ice Cream" />
+                    </div>
+                    <div className="secondary-product float-anim delay-400 glass-frame">
+                      <img src="imges/238_s.webp" alt="Vanilla Ice Cream" />
+                    </div>
+                  </div>
+                </div>
+              </main>
+
+              {/* Menu Section */}
+              <section className="menu-section animate-fade-up delay-400">
+                <h2 className="menu-section-title" style={{color: '#E87D43'}}>FUNDAES</h2>
+                <div className="menu-list">
+                  
+                  <div className="menu-item">
+                    <div className="menu-text">
+                      <div className="menu-header">
+                        <h3 className="menu-name" style={{color: '#E87D43'}}>Mint Choco</h3>
+                        <span className="menu-price" style={{color: '#55ADC8'}}>₹219/-</span>
+                      </div>
+                      <p className="menu-desc">Cool mint with rich chocolate chips for a refreshing treat.</p>
+                      <div className="menu-meta">450 kcal | 200 g | 🥜🥛</div>
+                    </div>
+                    <div className="menu-img-container">
+                      <img src="imges/images.jpg" alt="Mint Choco" className="menu-img" />
+                    </div>
+                  </div>
+
+                  <div className="menu-item">
+                    <div className="menu-text">
+                      <div className="menu-header">
+                        <h3 className="menu-name" style={{color: '#E87D43'}}>Very Berry</h3>
+                        <span className="menu-price" style={{color: '#55ADC8'}}>₹179/-</span>
+                      </div>
+                      <p className="menu-desc">Sweet and tangy strawberry bliss made from real fruits.</p>
+                      <div className="menu-meta">529 kcal | 165 g | 🥜🥛</div>
+                    </div>
+                    <div className="menu-img-container">
+                      <img src="imges/images (1).jpg" alt="Strawberry" className="menu-img" />
+                    </div>
+                  </div>
+
+                  <div className="menu-item">
+                    <div className="menu-text">
+                      <div className="menu-header">
+                        <h3 className="menu-name" style={{color: '#E87D43'}}>Classic Vanilla</h3>
+                        <span className="menu-price" style={{color: '#55ADC8'}}>₹209/-</span>
+                      </div>
+                      <p className="menu-desc">Smooth and creamy vanilla bean perfection with cashew.</p>
+                      <div className="menu-meta">494 kcal | 210 g | 🥜🥛</div>
+                    </div>
+                    <div className="menu-img-container">
+                      <img src="imges/238_s.webp" alt="Vanilla" className="menu-img" />
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+              {/* Controls */}
+              <div className="controls">
+                <button className="control-btn"><i data-lucide="arrow-left"></i></button>
+                <button className="control-btn"><i data-lucide="arrow-right"></i></button>
+              </div>
+
+              {/* Footer */}
+              <footer className="footer">
+                <div>© 2025 All rights reserved</div>
+                <div className="footer-socials">
+                  <i data-lucide="facebook"></i>
+                  <i data-lucide="twitter"></i>
+                  <i data-lucide="youtube"></i>
+                </div>
+              </footer>
+            </div>
+          </div>
+        );
+      };
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
